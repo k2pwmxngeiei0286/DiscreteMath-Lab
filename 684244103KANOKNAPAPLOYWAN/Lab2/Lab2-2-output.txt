@@ -1,0 +1,116 @@
+================================================================
+ Lab 2-2  Functions, Sequences, Sums and Matrices
+          Rosen 8th ed., Sections 2.3, 2.4, 2.6
+================================================================
+
+--- ACTIVITY 1: FUNCTIONS (Section 2.3) ---------------------------
+  f = {1->2, 2->4, 3->6}   domain = {1,2,3}   codomain = {2,4,6}
+  [PASS] Function: each domain element has exactly one image
+          example: f = {1->2, 2->4, 3->6} (a std::map forbids duplicate keys)
+  [PASS] Range: {f(x) : x in A} is a subset of B
+          example: range(f) = {2,4,6}
+  [PASS] Injective: f(x)=f(y) implies x=y
+          example: 1->2, 2->4, 3->6 have distinct images
+  [PASS] Surjective: every element of B is an image
+          example: range(f) = {2,4,6} = codomain
+  [PASS] Bijective: injective and surjective
+          example: f is a bijection from {1,2,3} onto {2,4,6}
+  f^-1 = {2->1, 4->2, 6->3}
+  [PASS] Inverse: f^-1 exists on the codomain when f is bijective
+          example: f^-1 = {2->1, 4->2, 6->3}
+  [PASS] Composition: (g o f)(x) = g(f(x))
+          example: g = {2->10, 4->20, 6->30},  g o f = {1->10, 2->20, 3->30}
+  [PASS] Floor: floor(x) is the greatest integer <= x
+          example: floor(-2.3) = -3
+  [PASS] Ceiling: ceil(x) is the least integer >= x
+          example: ceil(-2.3) = -2
+  [PASS] Counterexample: not injective
+          example: h = {1->2, 2->2, 3->6} has 1->2 and 2->2
+  [PASS] Counterexample: not surjective onto a larger codomain
+          example: 8 in {2,4,6,8} has no preimage
+
+--- ACTIVITY 2: SEQUENCES (Section 2.4, zero-based index) ---------
+  Arithmetic  a_n = 2 + 3n (explicit)
+          n   = 0,1,2,3,4,5
+          a_n = 2,5,8,11,14,17
+  [PASS] Arithmetic sequence: first six terms
+          example: 2, 5, 8, 11, 14, 17
+  Geometric   a_n = 2^n (explicit)
+          n   = 0,1,2,3,4,5
+          a_n = 1,2,4,8,16,32
+  [PASS] Geometric sequence: first six terms
+          example: 1, 2, 4, 8, 16, 32
+  Fibonacci   F_0=0, F_1=1, F_n=F_(n-1)+F_(n-2) (recursive)
+          n   = 0,1,2,3,4,5
+          a_n = 0,1,1,2,3,5
+  [PASS] Fibonacci sequence: first six terms
+          example: 0, 1, 1, 2, 3, 5
+  Note: explicit formulas give a_n directly; recursive definitions
+        build each term from earlier ones; int can overflow.
+
+--- ACTIVITY 3: SUMMATIONS (Section 2.4) --------------------------
+  [PASS] Sum k = n(n+1)/2
+          example: n=5: loop 15, closed form 15
+  [PASS] Sum k^2 = n(n+1)(2n+1)/6
+          example: n=5: loop 55, closed form 55
+  [PASS] Sum k^3 = [n(n+1)/2]^2
+          example: n=5: loop 225, closed form 225
+  [PASS] Sum 2^k (k=0..n-1) = 2^n - 1
+          example: n=5: loop 31, closed form 31
+  [PASS] Sum (2k+3) = 2*Sum k + 3n  (linearity)
+          example: n=5: loop 45, 2*15+3*5 = 45
+  [PASS] Closed forms verified for n = 1 through 20
+          example: all five identities agree with loop accumulation
+  [PASS] Empty sum at n=0: 2^0-1 = 0
+          example: n=0: no terms, sum = 0
+
+--- ACTIVITY 4: MATRICES (Section 2.6) ----------------------------
+  A = [[1,2],[3,4]]   B = [[2,0],[1,2]]   C = [[1,1],[0,1]]
+  [PASS] Shape validation: rectangular matrices
+          example: A, B, C are 2x2
+  [PASS] Dimension check: A+B requires matching shapes
+          example: 2x2 + 2x2 is defined
+  [PASS] Dimension check: AB requires cols(A)=rows(B)
+          example: 2x2 * 2x2 is defined
+  [PASS] Matrix addition: (A+B)ij = aij + bij
+          example: A+B = [[3,2],[4,6]]
+  [PASS] Matrix multiplication: (AB)ij = SUM_k aik*bkj
+          example: AB = [[4,4],[10,8]]
+  [PASS] Matrix product is order-dependent example: BA
+          example: BA = [[2,4],[7,10]]
+  [PASS] Addition commutative: A+B = B+A
+          example: A+B = B+A = [[3,2],[4,6]]
+  [PASS] Addition associative: (A+B)+C = A+(B+C)
+          example: (A+B)+C = [[4,3],[4,7]]
+  [PASS] Additive identity: A+0 = A
+          example: A+0 = [[1,2],[3,4]]
+  [PASS] Multiplicative identity: AI = IA = A (square case)
+          example: AI = IA = [[1,2],[3,4]]
+  [PASS] Multiplication associative: (AB)C = A(BC)
+          example: (AB)C = [[4,8],[10,18]]
+  [PASS] Distributive: A(B+C) = AB+AC
+          example: A(B+C) = [[5,7],[13,15]]
+  [PASS] Distributive: (A+B)C = AC+BC
+          example: (A+B)C = [[3,5],[4,10]]
+  [PASS] Noncommutativity: AB need not equal BA
+          example: AB = [[4,4],[10,8]] != BA = [[2,4],[7,10]]
+  [PASS] Transpose involution: (A^T)^T = A
+          example: (A^T)^T = [[1,2],[3,4]]
+  [PASS] Transpose of product: (AB)^T = B^T A^T
+          example: (AB)^T = [[4,10],[4,8]]
+  [PASS] Rectangular product: (2x3)(3x2) = 2x2
+          example: shape 2x3 * 3x2
+  [PASS] Rectangular product entry check
+          example: XY = [[58,64],[139,154]]
+  [PASS] Boolean product: (A(.)B)ij = OR_k (aik AND bkj)
+          example: A01 (.) B01 = [[1,1],[1,1]]
+  [PASS] Boolean product differs from ordinary product in general
+          example: Boolean [[1,1],[1,1]] vs ordinary [[2,1],[1,1]]
+
+================================================================
+ Total checks: 41   Failures: 0
+ RESULT: all checks PASS
+ NOTE: each example is a finite test. Passing them supports the
+       property but does not prove it in general; a proof uses the
+       definition (e.g. element-chasing or summation algebra).
+================================================================

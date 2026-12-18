@@ -1,0 +1,94 @@
+============================================================
+ Lab 2-1  Set identities (Rosen 8th ed., Section 2.2)
+============================================================
+U = {1,2,3,4,5,6}   A = {1,2,3}   B = {3,4,5}   C = {2,4,6}
+Every complement below is taken relative to U.
+
+--- Named set operations (expected values from the guide) --------
+  [PASS] A U B   (union)
+          LHS = {1,2,3,4,5}     RHS = {1,2,3,4,5}
+  [PASS] A n B   (intersection)
+          LHS = {3}     RHS = {3}
+  [PASS] A - B   (difference)
+          LHS = {1,2}     RHS = {1,2}
+  [PASS] A^c     (complement in U)
+          LHS = {4,5,6}     RHS = {4,5,6}
+  [PASS] A (/) B (symmetric diff)
+          LHS = {1,2,4,5}     RHS = {1,2,4,5}
+
+--- Set identities evaluated on A, B, C (Section 2.2) -------------
+Identity: A U {} = A ; A n U = A
+  [PASS] Identity       A U {} = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+  [PASS] Identity       A n U  = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+Domination: A U U = U ; A n {} = {}
+  [PASS] Domination     A U U  = U
+          LHS = {1,2,3,4,5,6}     RHS = {1,2,3,4,5,6}
+  [PASS] Domination     A n {} = {}
+          LHS = {}     RHS = {}
+Idempotent: A U A = A ; A n A = A
+  [PASS] Idempotent     A U A  = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+  [PASS] Idempotent     A n A  = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+Double complement: (A^c)^c = A
+  [PASS] Double compl.  (A^c)^c = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+Commutative: A U B = B U A ; A n B = B n A
+  [PASS] Commutative    A U B  = B U A
+          LHS = {1,2,3,4,5}     RHS = {1,2,3,4,5}
+  [PASS] Commutative    A n B  = B n A
+          LHS = {3}     RHS = {3}
+Associative: (A U B) U C = A U (B U C) ; dual for n
+  [PASS] Associative    (A U B) U C = A U (B U C)
+          LHS = {1,2,3,4,5,6}     RHS = {1,2,3,4,5,6}
+  [PASS] Associative    (A n B) n C = A n (B n C)
+          LHS = {}     RHS = {}
+Distributive: A n (B U C) = (A n B) U (A n C) ; dual
+  [PASS] Distributive   A n (B U C) = (A n B) U (A n C)
+          LHS = {2,3}     RHS = {2,3}
+  [PASS] Distributive   A U (B n C) = (A U B) n (A U C)
+          LHS = {1,2,3,4}     RHS = {1,2,3,4}
+De Morgan: (A U B)^c = A^c n B^c ; (A n B)^c = A^c U B^c
+  [PASS] De Morgan      (A U B)^c = A^c n B^c
+          LHS = {6}     RHS = {6}
+  [PASS] De Morgan      (A n B)^c = A^c U B^c
+          LHS = {1,2,4,5,6}     RHS = {1,2,4,5,6}
+Absorption: A U (A n B) = A ; A n (A U B) = A
+  [PASS] Absorption     A U (A n B) = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+  [PASS] Absorption     A n (A U B) = A
+          LHS = {1,2,3}     RHS = {1,2,3}
+Complement: A U A^c = U ; A n A^c = {}
+  [PASS] Complement     A U A^c = U
+          LHS = {1,2,3,4,5,6}     RHS = {1,2,3,4,5,6}
+  [PASS] Complement     A n A^c = {}
+          LHS = {}     RHS = {}
+Difference: A - B = A n B^c
+  [PASS] Difference     A - B = A n B^c
+          LHS = {1,2}     RHS = {1,2}
+Symmetric difference: A (/) B = (A - B) U (B - A)
+  [PASS] Sym. diff.     A (/) B = (A - B) U (B - A)
+          LHS = {1,2,4,5}     RHS = {1,2,4,5}
+
+--- Cardinality identities (Section 2.5) ---------------------------
+  [PASS] |P(A)| = 2^|A|   computed 8, expected 8
+  [PASS] |A x B| = |A||B|   computed 9, expected 9
+  [PASS] |A U B| = |A|+|B|-|A n B|   computed 5, expected 5
+
+--- Exhaustive check over all subsets of {1,2,3} -------------------
+Universe = {1,2,3}; number of subsets enumerated = 8
+Exhaustive comparisons performed: 2632
+Only failures (if any) are printed above for this section.
+
+============================================================
+ Total checks: 2661   Failures: 0
+ RESULT: all checks PASS
+ NOTE: exhaustive enumeration proves an identity only for the
+       finite universe tested ({1,2,3} here). A general proof for
+       arbitrary sets requires an element-chasing argument using
+       the definitions of union/intersection/complement, not a
+       finite example. Finite testing can find a counterexample
+       but can never establish a universal statement by itself.
+============================================================
